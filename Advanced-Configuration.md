@@ -54,7 +54,7 @@ exit 0
 2. chmod 755 fiduswriter
 3. update-rc.d fiduswriter defaults
 
-## Running behind a proxy
+## Running behind a proxy - CURRENTLY NOT WORKING
 Running fiduswriter locally is good for testing but for deployment it's often desirable to put a service behind a proxy.  There are various ways of doing this but the aim is similar, to turn the link:
 `http://localhost:8000`
 into something like:
