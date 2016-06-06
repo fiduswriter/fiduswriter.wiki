@@ -1,0 +1,170 @@
+(Tested with Ubuntu 14.04)
+
+To start, follow the simple install instructions](https://github.com/fiduswriter/fiduswriter#simple-install). This makes you be able to run Fidus Writer for testing purposes on port 8000. To get this setup to be more stable, follow these instructions.
+
+We assume here that you install everythign using the user `ubuntu` and that you put the `fiduswriter`- folder in your home folder (so the path is `/home/ubuntu/fiduswriter`). Adjust these instructions as needed.
+
+## Automatic restart of server
+
+1. To get Fidus Writer to start automatically, install system, install supervisor:
+
+    > `sudo apt-get install supervisor`
+
+2. Create a bash script to automatically start Fidus Writer in it's virtual environment:
+
+    `/home/ubuntu/run_fiduswriter.sh`:
+
+        #!/bin/bash
+        source /home/ubuntu/fiduswriter/venv/bin/activate
+        /home/ubuntu/fiduswriter/manage.py runserver $1
+
+3. Make the script executable:
+
+    > `chmod +x /home/ubuntu/run_fiduswriter.sh`
+
+4. Create a supervisor configuraton file for fidus writer:
+
+    `/etc/supervisor/conf.d/fidus.conf`:
+
+        [program:tornado-80]
+        command=/home/ubuntu/run_fiduswriter.sh 8000
+        stderr_logfile = /home/ubuntu/tornado-stderr.log
+        stdout_logfile = /home/ubuntu/log/tornado-stdout.log
+
+5. Restart supervisor:
+
+    > `sudo service supervisor restart`
+
+Now Fidus Writer should always run on port 8000. You can try to kill it and see whether supervisor starts a new instance by running:
+
+    > `sudo killall python`
+
+## Proxy Fidus Writer on port 80 using nginx
+
+1. Install nginx:
+
+    > `sudo apt-get install nginx`
+
+2. Add a configuration file for fidus, where `[SERVER_ADDRESS]` is the address of your server:
+
+    `/etc/nginx/sites-available/fidus`:
+
+        server {
+            listen 80;
+            server_name [SERVER_ADDRESS];
+            location / {
+                proxy_pass http://127.0.0.1:8000;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header Host $host;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+
+                 # WebSocket support (nginx 1.4)
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "upgrade";
+            }
+
+        }
+
+3. Create a link inside of `/etc/nginx/sites-enabled/`:
+
+    > `ln -s /etc/nginx/sites-available/fidus /etc/nginx/sites-enabled/fidus`
+
+4. Restart nginx:
+
+    > `sudo service nginx restart`
+
+## Proxy over Https using a free certificate from letsencrypt
+
+1. Install letsencrypt:
+
+    > `sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt`
+
+2. Create a dir for letsencrypt:
+
+    > `mkdir /home/ubuntu/letsencrypt`
+
+3. Change your nginx configuration to be able to receive letsencrypt requests:
+
+    `/etc/nginx/sites-available/fidus`:
+
+        server {
+            listen 80;
+            server_name [SERVER_ADDRESS];
+
+            location /.well-known/acme-challenge {
+                root /home/ubuntu/letsencrypt;
+            }
+
+            location / {
+                proxy_pass http://127.0.0.1:8000;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header Host $host;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+
+                 # WebSocket support (nginx 1.4)
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "upgrade";
+            }
+
+        }
+
+4. Restart nginx:
+
+    > `sudo service nginx restart`
+
+5. Initiate certification process/installation:
+
+    > `sudo /opt/letsencrypt/letsencrypt-auto certonly`
+
+    Choose: `Place files in webroot directory (webroot)` -> [SERVER_ADDRESS] -> `Enter a new web root` -> `/home/ubuntu/letsencrypt`
+
+6. Start crontab editor:
+
+    > `sudo crontab -e`
+
+7. In the editor, add lines for getting new certificate and restarting nginx:
+
+        30 2 * * 1 /opt/letsencrypt/letsencrypt-auto renew >> /var/log/le-renew.log
+        35 2 * * 1 /etc/init.d/nginx reload
+
+8. Change nginx configuration file:
+
+    `/etc/nginx/sites-available/fidus`:
+
+        server {
+            listen 443;
+            server_name [SERVER_ADDRESS];
+
+            ssl on;
+            ssl_certificate /etc/letsencrypt/live/[SERVER_ADDRESS]/fullchain.pem;
+            ssl_certificate_key /etc/letsencrypt/live/[SERVER_ADDRESS]/privkey.pem;
+
+            location /.well-known/acme-challenge {
+                root /home/ubuntu/letsencrypt;
+            }
+
+            location / {
+                proxy_pass http://127.0.0.1:8000;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header Host $host;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+
+                 # WebSocket support (nginx 1.4)
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "upgrade";
+            }
+
+        }
+
+        server {
+            listen 80;
+            server_name [SERVER_ADDRESS];
+            return 301 https://$host$request_uri;
+        }
+
+9. Restart nginx:
+
+    > `sudo service nginx restart`
