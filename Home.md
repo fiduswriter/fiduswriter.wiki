@@ -9,7 +9,9 @@ Welcome to the fiduswriter wiki!
 
 [[Usage]]
 
-[[Advanced Configuration]]
+[[Advanced Configuration on Debian]]
+
+[[Advanced Configuration on Ubuntu]]
 
 [[Troubleshooting and Tips]]
 
