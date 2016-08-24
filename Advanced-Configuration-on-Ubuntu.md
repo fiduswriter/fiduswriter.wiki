@@ -126,7 +126,7 @@ Now Fidus Writer should always run on port 8000. You can try to kill it and see 
 
 7. In the editor, add lines for getting new certificate and restarting nginx:
 
-        30 2 * * 1 /opt/letsencrypt/letsencrypt-auto renew >> /var/log/le-renew.log
+        30 2 * * 1 /opt/letsencrypt/letsencrypt-auto renew --webroot-path /home/ubuntu/letsencrypt >> /var/log/le-renew.log
         35 2 * * 1 /etc/init.d/nginx reload
 
 8. Change nginx configuration file:
