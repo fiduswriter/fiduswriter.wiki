@@ -1,4 +1,4 @@
-(Tested with Ubuntu 14.04)
+(Tested with Ubuntu 16.04)
 
 To start, follow the simple install instructions](https://github.com/fiduswriter/fiduswriter#simple-install). This makes you be able to run Fidus Writer for testing purposes on port 8000. To get this setup to be more stable, follow these instructions.
 
@@ -114,22 +114,26 @@ Now Fidus Writer should always run on port 8000. You can try to kill it and see 
 
     > `sudo service nginx restart`
 
-5. Initiate certification process/installation:
+5. Set a locale temporarily (due to bug in Ubuntu 16.04)
+
+    > export LC_ALL="C"
+
+6. Initiate certification process/installation:
 
     > `sudo /opt/letsencrypt/letsencrypt-auto certonly`
 
     Choose: `Place files in webroot directory (webroot)` -> [SERVER_ADDRESS] -> `Enter a new web root` -> `/home/ubuntu/letsencrypt`
 
-6. Start crontab editor:
+7. Start crontab editor:
 
     > `sudo crontab -e`
 
-7. In the editor, add lines for getting new certificate and restarting nginx:
+8. In the editor, add lines for getting new certificate and restarting nginx:
 
         30 2 * * 1 /opt/letsencrypt/letsencrypt-auto renew --webroot-path /home/ubuntu/letsencrypt >> /var/log/le-renew.log
         35 2 * * 1 /etc/init.d/nginx reload
 
-8. Change nginx configuration file:
+9. Change nginx configuration file:
 
     `/etc/nginx/sites-available/fidus`:
 
@@ -165,6 +169,6 @@ Now Fidus Writer should always run on port 8000. You can try to kill it and see 
             return 301 https://$host$request_uri;
         }
 
-9. Restart nginx:
+10. Restart nginx:
 
     > `sudo service nginx restart`
