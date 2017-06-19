@@ -60,6 +60,11 @@ If you need for other parts of Fidus Writer to include your app, you should add 
 
 ## Activate plugin
 
-Once you have imported the plugin into your Fidus Writer project (like any other third party Django app), you only need to add the name of the app in the `INSTALLED_APPS` section of the `configuration.py` file. 
+Once you have imported the plugin into your Fidus Writer project (like any other third party Django app), you only need to take the original INSTALLED_APPS tuple from ./fiduswriter/setting.py and add "app-name" to your INSTALLED_APPS in the configuration.py file like this:
+
+    INSTALLED_APPS = (
+        ...
+        'app-name',
+    ) . 
 
 NOTICE! Differently from Django apps, you cannot and don't have to set the url of your app. The prefix of the url is automatically `/APPNAME/` for regular views and `/proxy/APPNAME/` for proxy views.
