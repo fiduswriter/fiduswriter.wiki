@@ -1,0 +1,1 @@
+Read instructions for installation of Fidus Writer using Docker [here](https://hub.docker.com/r/moritzf/fiduswriter/).
