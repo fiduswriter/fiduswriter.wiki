@@ -54,7 +54,7 @@ exit 0
 2. chmod 755 fiduswriter
 3. update-rc.d fiduswriter defaults
 
-## Running behind a proxy - CURRENTLY NOT WORKING
+## Running behind a proxy - Not yet widely tested
 Running fiduswriter locally is good for testing but for deployment it's often desirable to put a service behind a proxy.  There are various ways of doing this but the aim is similar, to turn the link:
 `http://localhost:8000`
 into something like:
@@ -62,6 +62,20 @@ into something like:
 You'll notice that in this example, the `http` has changed to `https`, giving an encrypted connection and that the address is internet accessible whereas before it was only accessible to the local computer (or subnet in some cases).  It is very useful to have your proxy encrypt the connection to stop passwords being sent in the clear.  Also notice that the port has changed from `:8000` to `:443` (this is implicit as https is over port 443.  This change is also important as it allows hosts behind firewalls to more easily access your site.
 
 ### Apache2
+
+Basic configuration to redirect to https (port 443). This will redirect all traffic to a secure (ssl) connection. 
+```
+<VirtualHost *:80>
+
+    ServerName your-server.tld
+
+    RewriteEngine On
+    Redirect permanent / https://www.your-server.tld/
+
+</VirtualHost>
+
+```
+
 To run a proxy, we use the `Proxypass` and `ProxypassReverse` Syntax in Apache2.
 Let's say that fiduswriter is running on `http://localhost:8000`.
 To proxy, we would use the following virtualhost settings in Apache2 (example for SSL encryption given, if you only want http protocol then replace `*:443` with `*:80` and leave out the SSL config variables):
@@ -75,7 +89,17 @@ To proxy, we would use the following virtualhost settings in Apache2 (example fo
     SSLCertificateFile    /etc/ssl/certs/ssl-cert-snakeoil.pem
     SSLCertificateKeyFile /etc/ssl/private/ssl-cert-snakeoil.key
 
-    # Fiduswriter
+
+    # Fiduswriter WebSocket
+    RewriteEngine on
+    RewriteCond %{REQUEST_URI} ^/ws [NC,OR]
+    RewriteCond %{HTTP:UPGRADE} ^WebSocket$ [NC,OR]
+    RewriteCond %{HTTP:CONNECTION} ^Upgrade$ [NC]
+    RewriteRule .* ws://127.0.0.1:8000%{REQUEST_URI} [P,QSA,L]
+
+    # Fiduswriter ReverseProxy
+    ProxyPreserveHost On
+    ProxyRequests off
     ProxyPass / http://localhost:8000/
     ProxyPassReverse / http://localhost:8000/
 
@@ -91,6 +115,13 @@ It should also be possible to proxy fiduswriter as a subdirectory, rather than a
     ServerName mydomain.com
 
     ... # SSL stuff
+
+    # Fiduswriter WebSocket
+    RewriteEngine on
+    RewriteCond %{REQUEST_URI} ^/ws [NC,OR]
+    RewriteCond %{HTTP:UPGRADE} ^WebSocket$ [NC,OR]
+    RewriteCond %{HTTP:CONNECTION} ^Upgrade$ [NC]
+    RewriteRule .* ws://127.0.0.1:8000%{REQUEST_URI} [P,QSA,L]
 
     # Fiduswriter
     ProxyPass /fiduswriter/ http://localhost:8000/
