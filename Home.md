@@ -11,6 +11,8 @@ Welcome to the fiduswriter wiki!
 
 [[Advanced Configuration on Ubuntu]]
 
+[[Add a Document Style]]
+
 [[Develop a plugin]]
 
 
