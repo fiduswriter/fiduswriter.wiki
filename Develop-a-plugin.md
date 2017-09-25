@@ -1,4 +1,4 @@
-Fidus Writer plugins are basically [Django Applications](https://docs.djangoproject.com/en/1.11/ref/applications/), but with some additions that make them work with the rest of FIdus Writer also in the frontend and on the tornado part of the backend.
+Fidus Writer plugins are basically [Django Applications](https://docs.djangoproject.com/en/1.11/ref/applications/), but with some additions that make them work with the rest of Fidus Writer also in the frontend and on the tornado part of the backend.
 
 This is the basic structure of a Fidus Writer plugin:
 ```
@@ -68,3 +68,22 @@ Once you have imported the plugin into your Fidus Writer project (like any other
     ) . 
 
 NOTICE! Differently from Django apps, you cannot and don't have to set the url of your app. The prefix of the url is automatically `/APPNAME/` for regular views and `/proxy/APPNAME/` for proxy views.
+
+## Install during development
+
+During normal running of FW, users will likely install plugins via pipy. However, during development and debugging of a new plugin, you will likely want to constantly make changes to the plugin. So how do you go about that? The trick is to manually link the app dir into your fidus writer installation.
+
+Say you have the checked out the fiduswriter main app github repository and the fiduswriter-languagetool plugin in your `~/src/` folder like this:
+
+    ~/src/fiduswriter
+    ~/src/fiduswriter-languagetool
+
+You now enter the fiduswriter main app folder:
+
+    cd ~/src/fiduswriter
+
+And you create the link to the app holder within the fiduswriter-languagetool plugin repo:
+
+    ln -s ../fiduswriter-languagetool/languagetool ./
+
+You also add "languagetool" to the INSTALLED_APPS in your configuration.py file. 
