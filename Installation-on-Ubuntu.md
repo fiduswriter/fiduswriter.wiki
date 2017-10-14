@@ -112,20 +112,26 @@ Advanced options
 
     > `git pull`
 
-  3. If there are changes to the JavaScript source code of Fidus Writer, you need to run:
+  3. To install any new python packages you need to run:
+
+  > virtualenv venv
+  > source venv/bin/activate
+  > pip install -r requirements.txt
+
+  4. If there are changes to the JavaScript source code of Fidus Writer, you need to run:
 
   > `./manage.py transpile`
 
-  4. If there are changes to translations, you need to run:
+  5. If there are changes to translations, you need to run:
 
   > `./manage.py compilemessages`
 
-  5. If there are changes to the database models, you need to run:
+  6. If there are changes to the database models, you need to run:
 
   > `./manage.py migrate`
 
-  6. On a production server additionally:
+  7. On a production server additionally:
 
   > `./manage.py collectstatic`  
 
-  7. Update all the documents again to the latest document version. An administrator needs to navigate to `/document/maintenance/` on your server using a browser. Or look for the maintenance link at the bottom of your admin page.
+  8. Update all the documents again to the latest document version. An administrator needs to navigate to `/document/maintenance/` on your server using a browser. Or look for the maintenance link at the bottom of your admin page.
