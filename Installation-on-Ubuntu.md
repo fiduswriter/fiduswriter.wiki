@@ -128,4 +128,4 @@ Advanced options
 
   > `./manage.py collectstatic`  
 
-  7. Update all the documents again to the latest document version. An administrator needs to navigate to `/document/maintenance/` on your server using a browser.
+  7. Update all the documents again to the latest document version. An administrator needs to navigate to `/document/maintenance/` on your server using a browser. Or look for the maintenance link at the bottom of your admin page.
