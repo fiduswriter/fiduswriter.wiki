@@ -125,8 +125,6 @@ Advanced options
 
   3. To install any new python packages you need to run:
 
-  > virtualenv venv
-
   > source venv/bin/activate
 
   > pip install -r requirements.txt
