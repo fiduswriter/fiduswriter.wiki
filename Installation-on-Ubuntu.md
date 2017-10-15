@@ -1,3 +1,22 @@
+**Please make sure, that you only use root permissions where advised. Otherwise, the installation will fail!**
+
+Create a virtual environment
+----
+Fidus Writer requires a lot of extra dependencies and the package managers of various Linux distributions don't always have the required versions available. You therefore need to set up a virtual environment in which only dependencies for your Fidus Writer installation are kept. To do so:
+
+1. Make sure you have the required Ubuntu package by running:
+
+  > `sudo apt-get install python-virtualenv`
+
+2. Create a virtual environment. The following command will create an environment called "venv" in the current directory:
+
+  > `virtualenv  venv`
+
+3. Activate the virtual environment for the current session with this command:
+
+  > `source venv/bin/activate`
+
+Whenever you run any of the below commands, make sure to first run step 3 again in the current console in order to enter the virtual environment.
 
 Simple install
 ----
@@ -8,7 +27,7 @@ The following are instructions working on Ubuntu 16.04. Make adjustments as need
 
 1. Install the development packages of libjpeg, gettext, zlib, python, npm and the python virtual environment creator by running:
 
-  > `sudo apt-get install libjpeg-dev python-dev python-virtualenv gettext zlib1g-dev git npm nodejs nodejs-legacy`
+  > `sudo apt-get install libjpeg-dev python-dev gettext zlib1g-dev git npm nodejs nodejs-legacy`
 
 2. Download the Fidus Writer sources to your computer from github by running:
 
@@ -18,35 +37,27 @@ The following are instructions working on Ubuntu 16.04. Make adjustments as need
 
   > `cd fiduswriter`
 
-4. Create a virtual environment. The following command will create an environment called "venv":
-
-  > `virtualenv  venv`
-
-5. Activate the virtualenv by typing:
-
-  > `source venv/bin/activate`
-
-6. Install the requirements for running Fidus Writer by typing:
+4. Install the requirements for running Fidus Writer by typing:
 
   > `pip install -r requirements.txt`
 
-7. Initialize the Fidus Writer site by typing:
+5. Initialize the Fidus Writer site by typing:
 
   > `./manage.py init`
 
   This will take a while.
 
-8. Set up an admin user by typing:
+6. Set up an admin user by typing:
 
   > `./manage.py createsuperuser`
 
-9. Start the Fidus Writer server by typing:
+7. Start the Fidus Writer server by typing:
 
   > `./manage.py runserver`
 
-10. In your browser, navigate to http://localhost:8000/ and log in.
+8. In your browser, navigate to http://localhost:8000/ and log in.
 
-11. Notice that emails sent to the user appear in the console until an SMTP backend is configured (see below).
+9. Notice that emails sent to the user appear in the console until an SMTP backend is configured (see below).
 
 
 Advanced options
