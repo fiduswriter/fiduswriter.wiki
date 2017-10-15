@@ -126,7 +126,9 @@ Advanced options
   3. To install any new python packages you need to run:
 
   > virtualenv venv
+
   > source venv/bin/activate
+
   > pip install -r requirements.txt
 
   4. If there are changes to the JavaScript source code of Fidus Writer, you need to run:
