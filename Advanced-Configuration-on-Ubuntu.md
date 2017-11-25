@@ -15,7 +15,7 @@ We assume here that you install everythign using the user `ubuntu` and that you 
     `/home/ubuntu/run_fiduswriter.sh`:
 
         #!/bin/bash
-        source /home/ubuntu/fiduswriter/venv/bin/activate
+        source /home/ubuntu/venv/bin/activate
         /home/ubuntu/fiduswriter/manage.py runserver $1
 
 3. Make the script executable:
