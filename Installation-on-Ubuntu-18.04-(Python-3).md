@@ -96,7 +96,7 @@ Advanced options
 
   3. Create a database and a user with access to it, making sure that the encoding of the database is set to UTF8. Check http://www.postgresql.org/docs/9.4/static/sql-createrole.html and http://www.postgresql.org/docs/9.4/static/sql-createdatabase.html for how to create a user and a database. Make sure that when you create the database, you specify the encoding:
 
-    > `CREATE DATABASE dbname OWNER dbuser ENCODING 'utf8';`
+    > `CREATE DATABASE dbname OWNER dbuser ENCODING 'utf8mb4';`
 
   4. Copy configuration.py-default to configuration.py, uncomment and fill out the section entitled "DATABASES".
 
