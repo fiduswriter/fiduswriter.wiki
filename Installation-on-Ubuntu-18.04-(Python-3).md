@@ -76,7 +76,7 @@ Advanced options
 
   2. While inside your Fidus Writer virtualenv, install the python requirements specific to MySQL:  
 
-    > `pip install -r mysql-requirements.txt`
+    > `pip install mysqlclient`
 
   3. Create a database and a user with access to it, making sure that the characterset of the database is set to UTF8. Check here http://www.debuntu.org/how-to-create-a-mysql-database-and-set-privileges-to-a-user/ for how to create a database and set up user privileges. Make sure that when you create the database, you specify the characterset:
 
