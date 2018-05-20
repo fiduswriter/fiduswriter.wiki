@@ -6,7 +6,7 @@ Fidus Writer requires a lot of extra dependencies and the package managers of va
 
 1. Make sure you have the required Ubuntu package by running:
 
-  > `sudo apt-get install python3-venv`
+  > `sudo apt install python3-venv`
 
 2. Create a virtual environment. The following command will create an environment called "venv" in the current directory:
 
@@ -27,7 +27,7 @@ The following are instructions working on Ubuntu 16.04. Make adjustments as need
 
 1. Install the development packages of libjpeg, gettext, zlib, python, npm and the python virtual environment creator by running:
 
-  > `sudo apt-get install libjpeg-dev python3-dev gettext zlib1g-dev git npm nodejs build-essential`
+  > `sudo apt install libjpeg-dev python3-dev gettext zlib1g-dev git npm nodejs build-essential`
 
 2. Download the Fidus Writer sources to your computer from github by running:
 
@@ -72,7 +72,7 @@ Advanced options
 
   1. Install the libmysql development package. On Debian/Ubuntu, you can do this by executing:
 
-    > `sudo apt-get install libmysqlclient-dev`
+    > `sudo apt install libmysqlclient-dev`
 
   2. While inside your Fidus Writer virtualenv, install the python requirements specific to MySQL:  
 
@@ -88,7 +88,7 @@ Advanced options
 
   1. Install the PostgreSQL development package. On Debian/Ubuntu, you can do this by executing:
 
-    > `sudo apt-get install libpq-dev`
+    > `sudo apt install libpq-dev`
 
   2. While inside your Fidus Writer virtualenv, install the python requirements specific to PostgreSQL:  
 
