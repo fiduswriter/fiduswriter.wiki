@@ -74,6 +74,27 @@ Now Fidus Writer should always run on port 8000. You can try to kill it and see 
 
     > `sudo service nginx restart`
 
+## Serve static files with never-expire headers on NGINX.
+
+1. In the `configuration.py` file in your fiduswriter folder, specify where static files are to be collected:
+
+        STATIC_ROOT = '/home/fidus/django-static/'
+
+2. Run this every time you update the sources after transpiling them:
+
+    > `./manage.py collectstatic`
+
+3. In `/etc/nginx/sites-available/fidus` add information directives to serve the static files directly with a never expire header:
+
+        location /static/ {
+            alias /home/fidus/django-static/;
+            expires max;
+        }
+
+4. Restart NGINX:
+
+    > `sudo service nginx restart`
+
 ## Proxy over Https using a free certificate from letsencrypt
 
 1. Install letsencrypt:
