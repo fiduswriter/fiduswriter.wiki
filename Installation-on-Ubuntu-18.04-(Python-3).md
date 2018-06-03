@@ -21,13 +21,13 @@ Whenever you run any of the below commands, make sure to first run step 3 again 
 Simple install
 ----
 
-The following are instructions working on Ubuntu 16.04. Make adjustments as needed for other systems.
+The following are instructions working on Ubuntu 18.04. Make adjustments as needed for other systems.
 
 **Please make sure, that you only use root permissions where advised. Otherwise, the installation will fail!**
 
 1. Install the development packages of libjpeg, gettext, zlib, python, npm and the python virtual environment creator by running:
 
-  > `sudo apt install libjpeg-dev python3-dev gettext zlib1g-dev git npm nodejs build-essential`
+  > `sudo apt install libjpeg-dev python3-dev python3-pip gettext zlib1g-dev git npm nodejs build-essential`
 
 2. Download the Fidus Writer sources to your computer from github by running:
 
@@ -39,7 +39,7 @@ The following are instructions working on Ubuntu 16.04. Make adjustments as need
 
 4. Install the requirements for running Fidus Writer by typing:
 
-  > `pip install -r requirements.txt`
+  > `pip3 install -r requirements.txt`
 
 5. Initialize the Fidus Writer site by typing:
 
@@ -76,7 +76,7 @@ Advanced options
 
   2. While inside your Fidus Writer virtualenv, install the python requirements specific to MySQL:  
 
-    > `pip install mysqlclient`
+    > `pip3 install mysqlclient`
 
   3. Create a database and a user with access to it, making sure that the characterset of the database is set to UTF8. Check here http://www.debuntu.org/how-to-create-a-mysql-database-and-set-privileges-to-a-user/ for how to create a database and set up user privileges. Make sure that when you create the database, you specify the characterset:
 
@@ -92,7 +92,7 @@ Advanced options
 
   2. While inside your Fidus Writer virtualenv, install the python requirements specific to PostgreSQL:  
 
-    > `pip install -r postgresql-requirements.txt`
+    > `pip3 install -r postgresql-requirements.txt`
 
   3. Create a database and a user with access to it, making sure that the encoding of the database is set to UTF8. Check http://www.postgresql.org/docs/9.4/static/sql-createrole.html and http://www.postgresql.org/docs/9.4/static/sql-createdatabase.html for how to create a user and a database. Make sure that when you create the database, you specify the encoding:
 
@@ -127,7 +127,7 @@ Advanced options
 
   > source venv/bin/activate
 
-  > pip install -r requirements.txt
+  > pip3 install -r requirements.txt
 
   4. If there are changes to the JavaScript source code of Fidus Writer, you need to run:
 
