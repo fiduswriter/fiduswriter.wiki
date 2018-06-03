@@ -1,4 +1,4 @@
-(Tested with Ubuntu 16.04)
+(Tested with Ubuntu 16.04/18.04)
 
 To start, follow the simple install instructions](https://github.com/fiduswriter/fiduswriter#simple-install). This makes you be able to run Fidus Writer for testing purposes on port 8000. To get this setup to be more stable, follow these instructions.
 
@@ -29,7 +29,7 @@ We assume here that you install everythign using the user `ubuntu` and that you 
         [program:tornado-80]
         command=/home/ubuntu/run_fiduswriter.sh 8000
         stderr_logfile = /home/ubuntu/tornado-stderr.log
-        stdout_logfile = /home/ubuntu/log/tornado-stdout.log
+        stdout_logfile = /home/ubuntu/tornado-stdout.log
 
 5. Restart supervisor:
 
@@ -68,7 +68,7 @@ Now Fidus Writer should always run on port 8000. You can try to kill it and see 
 
 3. Create a link inside of `/etc/nginx/sites-enabled/`:
 
-    > `ln -s /etc/nginx/sites-available/fidus /etc/nginx/sites-enabled/fidus`
+    > `sudo ln -s /etc/nginx/sites-available/fidus /etc/nginx/sites-enabled/fidus`
 
 4. Restart nginx:
 
