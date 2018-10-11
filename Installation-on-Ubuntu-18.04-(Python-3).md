@@ -59,14 +59,17 @@ The following are instructions working on Ubuntu 18.04. Make adjustments as need
 
 9. Notice that emails sent to the user appear in the console until an SMTP backend is configured (see below).
 
-
 Advanced options
 ----
+
+### Configuration ###
+
+To make any kinds of configurations to how your server is running, copy the file configuration.py-default to configuration.py. Then add any changes to the configuration in the configuration.py file.
+
+
 ### Setup SMTP for the email:
 
-  1. Copy the file configuration.py-default to configuration.py
-
-  2. Edit the lines that start with "EMAIL" uncommenting and adding your server configuration. Depending on your server setup you may also need to configure DEFAULT_FROM_EMAIL
+  1. In the configuration.py file, edit the lines that start with "EMAIL" uncommenting and adding your server configuration. Depending on your server setup you may also need to configure DEFAULT_FROM_EMAIL
 
 ### Use a MySQL server instead of sqlite:
 
