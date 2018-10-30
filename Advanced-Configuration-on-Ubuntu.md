@@ -1,6 +1,6 @@
 (Tested with Ubuntu 16.04/18.04)
 
-To start, follow the simple install instructions](https://github.com/fiduswriter/fiduswriter#simple-install). This makes you be able to run Fidus Writer for testing purposes on port 8000. To get this setup to be more stable, follow these instructions.
+To start, follow the [simple install instructions](https://github.com/fiduswriter/fiduswriter#simple-install). This makes you be able to run Fidus Writer for testing purposes on port 8000. To get this setup to be more stable, follow these instructions.
 
 We assume here that you install everythign using the user `ubuntu` and that you put the `fiduswriter`- folder in your home folder (so the path is `/home/ubuntu/fiduswriter`). Adjust these instructions as needed.
 
