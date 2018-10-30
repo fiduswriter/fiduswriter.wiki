@@ -195,3 +195,53 @@ Now Fidus Writer should always run on port 8000. You can try to kill it and see 
 10. Restart nginx:
 
     > `sudo service nginx restart`
+
+## Adding Two factor authentication to the admin page
+
+1. Within the virtualenv, add the relevant python pages:
+``` 
+pip install django-otp 
+pip install qrcode 
+```
+
+2. In configuration.py, add this to INSTALLED_APPS:
+```
+   'django_otp',
+   'django_otp.plugins.otp_totp',
+```
+3. Also add this code to configuration.py:
+```
+try:
+    MIDDLEWARE
+except NameError:
+    MIDDLEWARE = ()
+
+MIDDLEWARE += (
+   'django.contrib.auth.middleware.AuthenticationMiddleware',
+   'django_otp.middleware.OTPMiddleware'
+)
+
+OTP_TOTP_ISSUER = 'Fidus Writer' # Add your own organization here
+```
+4. Create a file local_settings.py and add this content to it:
+```
+from django.contrib.admin.apps import AdminConfig
+
+class FidusConfig(AdminConfig):
+    default_site = 'django_otp.admin.OTPAdminSite'
+```
+5. Restart Fidus Writer.
+
+6. Log into the admin interface. Unter "TOTP devices" click add and create an entry for your Google Authenticator.
+
+7. Scan the qrcode that appears on the screen with your phone.
+
+8. In configuration.py, add to INSTALLED_APPS:
+```
+'local_settings.FidusConfig',
+```
+9. Below the INSTALLED_APPS section, add this in configuration.py:
+```
+INSTALLED_APPS.remove('django.contrib.admin')
+```
+10. Restart Fidus Writer.
