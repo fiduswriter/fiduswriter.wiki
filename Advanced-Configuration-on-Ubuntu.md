@@ -230,18 +230,25 @@ from django.contrib.admin.apps import AdminConfig
 class FidusConfig(AdminConfig):
     default_site = 'django_otp.admin.OTPAdminSite'
 ```
-5. Restart Fidus Writer.
 
-6. Log into the admin interface. Unter "TOTP devices" click add and create an entry for your Google Authenticator.
+5. Run:
 
-7. Scan the qrcode that appears on the screen with your phone.
+```
+./manage.py migrate
+```
 
-8. In configuration.py, add to INSTALLED_APPS:
+6. Restart Fidus Writer.
+
+7. Log into the admin interface. Unter "TOTP devices" click add and create an entry for your Google Authenticator.
+
+8. Scan the qrcode that appears on the screen with your phone.
+
+9. In configuration.py, add to INSTALLED_APPS:
 ```
 'local_settings.FidusConfig',
 ```
-9. Below the INSTALLED_APPS section, add this in configuration.py:
+10. Below the INSTALLED_APPS section, add this in configuration.py:
 ```
 INSTALLED_APPS.remove('django.contrib.admin')
 ```
-10. Restart Fidus Writer.
+11. Restart Fidus Writer.
