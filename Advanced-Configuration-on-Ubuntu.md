@@ -10,7 +10,7 @@ We assume here that you install everythign using the user `ubuntu` and that you 
 
     > `sudo apt-get install supervisor`
 
-2. Create a bash script to automatically start Fidus Writer in it's virtual environment:
+2. Create a bash script to automatically start Fidus Writer in its virtual environment:
 
     `/home/ubuntu/run_fiduswriter.sh`:
 
