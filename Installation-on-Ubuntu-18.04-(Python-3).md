@@ -16,6 +16,10 @@ Fidus Writer requires a lot of extra dependencies and the package managers of va
 
   > `source venv/bin/activate`
 
+4. Upgrade wheel:
+
+  > `pip3 install --upgrade pip wheel`
+
 Whenever you run any of the below commands, make sure to first run step 3 again in the current console in order to enter the virtual environment.
 
 Simple install
