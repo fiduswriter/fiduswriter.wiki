@@ -1,4 +1,4 @@
-(Tested with Ubuntu 16.04/18.04)
+(Tested with Ubuntu 18.04)
 
 To start, follow the [simple install instructions](https://github.com/fiduswriter/fiduswriter#simple-install). This makes you be able to run Fidus Writer for testing purposes on port 8000. To get this setup to be more stable, follow these instructions.
 
@@ -39,15 +39,15 @@ We assume here that you install everythign using the user `ubuntu` and that you 
 
 Now Fidus Writer should always run on port 8000. You can try to kill it and see whether supervisor starts a new instance by running:
 
-    > `sudo killall python`
+    sudo killall python
 
 To stop fiduswriter run:
 
-    > `sudo supervisorctl stop fiduswriter`
+    sudo supervisorctl stop fiduswriter
 
 And to start it again run:
 
-    > `sudo supervisorctl start fiduswriter`
+    sudo supervisorctl start fiduswriter
 
 ## Proxy Fidus Writer on port 80 using nginx
 
