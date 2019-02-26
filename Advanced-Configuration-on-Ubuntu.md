@@ -26,18 +26,28 @@ We assume here that you install everythign using the user `ubuntu` and that you 
 
     `/etc/supervisor/conf.d/fidus.conf`:
 
-        [program:tornado-80]
+        [program:fiduswriter]
         command=/home/ubuntu/run_fiduswriter.sh 8000
+        stopsignal=KILL
+        stopasgroup=true
         stderr_logfile = /home/ubuntu/tornado-stderr.log
         stdout_logfile = /home/ubuntu/tornado-stdout.log
 
 5. Restart supervisor:
 
-    > `sudo service supervisor restart`
+    > `sudo supervisorctl update`
 
 Now Fidus Writer should always run on port 8000. You can try to kill it and see whether supervisor starts a new instance by running:
 
     > `sudo killall python`
+
+To stop fiduswriter run:
+
+    > `sudo supervisorctl stop fiduswriter`
+
+And to start it again run:
+
+    > `sudo supervisorctl start fiduswriter`
 
 ## Proxy Fidus Writer on port 80 using nginx
 
