@@ -41,27 +41,31 @@ The following are instructions working on Ubuntu 18.04. Make adjustments as need
 
   > `cd fiduswriter`
 
-4. Install the requirements for running Fidus Writer by typing:
+4. Switch to the stable version of Fidus Writer:
+
+  > `git checkout master`
+
+5. Install the requirements for running Fidus Writer by typing:
 
   > `pip3 install -r requirements.txt`
 
-5. Initialize the Fidus Writer site by typing:
+6. Initialize the Fidus Writer site by typing:
 
   > `./manage.py init`
 
   This will take a while.
 
-6. Set up an admin user by typing:
+7. Set up an admin user by typing:
 
   > `./manage.py createsuperuser`
 
-7. Start the Fidus Writer server by typing:
+8. Start the Fidus Writer server by typing:
 
   > `./manage.py runserver`
 
-8. In your browser, navigate to http://localhost:8000/ and log in.
+9. In your browser, navigate to http://localhost:8000/ and log in.
 
-9. Notice that emails sent to the user appear in the console until an SMTP backend is configured (see below).
+10. Notice that emails sent to the user appear in the console until an SMTP backend is configured (see below).
 
 Advanced options
 ----
