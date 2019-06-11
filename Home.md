@@ -17,4 +17,5 @@ Welcome to the fiduswriter wiki!
 
 [[Develop a plugin]]
 
+[[Upgrade notes]]
 
