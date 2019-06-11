@@ -15,7 +15,10 @@ Welcome to the fiduswriter wiki!
 
 [[Add a Citation Style]]
 
-[[Develop a plugin]]
-
 [[Upgrade notes]]
 
+## Developer Information
+
+[[Develop a plugin]]
+
+[[Software structure]]
