@@ -2,7 +2,7 @@ Fidus Writer consists of Django and Tornado on the backend and a Single Page App
 
 Django also contains an extensive templating system, but this is not used much except for a single page on which the JavaScript SPA is hosted. 
 
-# URL routing
+## URL routing
 
 Django has a routing system. This is only used partially. The page to be served on a particular URL is determined by three different routers in this order:
 
@@ -12,3 +12,6 @@ Django has a routing system. This is only used partially. The page to be served 
 
 3. If the URL isn't handled by the Django routing system either, it is forwarded to the JavaScript SPA router. It does not have a deterministic connection between Django app name and route names. It renders a 404 page if it doesn't recognize the URL either.
 
+## Frontend code
+
+The frontend code is inside of the individual folders. [django-npm-mjs](https://github.com/fiduswriter/django-npm-mjs) is used to make the frontend code behave similar to the backend code and to have it integrate across apps. It also makes sure that the JavaScript code is transpiled whenever necessary.
