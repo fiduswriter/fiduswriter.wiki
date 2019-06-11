@@ -1,0 +1,20 @@
+Upgrading between patch version numbers (3.5.6 to 3.5.9) should usually be possible directly and not require any intermediate steps.
+
+Upgrades between minor and major version numbers (3.5.6 to 3.6.7) does usually require some manual intervention. It is not recommended to upgrade more than minor version number at a time (from 3.5.6 to 3.7.2). Upgrade instead to the following minor version and run all the migrations and upgrade all documents at `/admin/document/document/maintenance/` before going on to the next minor version number (first 3.5.6 to 3.6.7, then 3.6.7 to 3.7.2).
+
+In some cases further adjustments are needed. If you are running Fidus Writer with custom plugins this will nearly always be the case. See the below notes for specific upgrades for both cases.
+
+**3.6 to 3.7 (draft)**
+
+* `SERVER_INFO` is gone from the configuration.py file. Move all of your settings to the top level:
+
+    Fidus Writer 3.6:
+
+    > SERVER_INFO = {
+    >     'CONTACT_EMAIL': 'email@mail.com',
+    >     ...
+    > }
+
+   Fidus Writer 3.7:
+
+   > CONTACT_EMAIL = 'email@mail.com'
