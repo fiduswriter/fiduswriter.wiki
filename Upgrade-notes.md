@@ -22,3 +22,5 @@ In some cases further adjustments are needed. If you are running Fidus Writer wi
 * If you want to lint the code, the commands are now `lint_js` and `lint_py` instead of `check_js` and `check_py`. There is also a `lint` command that invokes both. Run them like this:
 
     > ./manage.py lint
+
+* URLs that are handled by Django views and accesed by JavaScript are prefixed with `/api/` in 3.7. See also [https://github.com/fiduswriter/fiduswriter/wiki/Software-structure#url-routing](https://github.com/fiduswriter/fiduswriter/wiki/Software-structure#url-routing) 
