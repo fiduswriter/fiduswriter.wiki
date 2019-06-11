@@ -8,7 +8,7 @@ Django has a routing system. This is only used partially. The page to be served 
 
 1. The tornado based router determined whether the URl starts with `/ws/` or `/proxy/`, in which case it will handle the URL. URLs starting with `/ws/documents/` will be handled by the `ws_views.py` file in the `document` app. `/proxy/bibliography/` will be handled by `proxy_views.py` in the `bibliography` folder. This connection between URL and Django app name happens automatically.
 
-2. If a given URL is not handled by the tornado server, the Django routing system, in the form of `urls.py` files` is being consulted. Next to a few standard URLs such as `/robots.txt`, it handles URLs that start with `/api/`. The routes defined in `usermedia/urls.py` will be prefixed `/api/usermedia/`. Also in this case the connection between URL and Django app name is automatic.
+2. If a given URL is not handled by the tornado server, the Django routing system, in the form of `urls.py` files is being consulted. Next to a few standard URLs such as `/robots.txt`, it handles URLs that start with `/api/`. The routes defined in `usermedia/urls.py` will be prefixed `/api/usermedia/`. Also in this case the connection between URL and Django app name is automatic.
 
 3. If the URL isn't handled by the Django routing system either, it is forwarded to the JavaScript SPA router. It does not have a deterministic connection between Django app name and route names. It renders a 404 page if it doesn't recognize the URL either.
 
