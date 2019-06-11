@@ -18,3 +18,7 @@ In some cases further adjustments are needed. If you are running Fidus Writer wi
    Fidus Writer 3.7:
 
    > CONTACT_EMAIL = 'email@mail.com'
+
+* If you want to lint the code, the commands are now `lint_js` and `lint_py` instead of `check_js` and `check_py`. There is also a `lint` command that invokes both. Run them like this:
+
+    > ./manage.py lint
