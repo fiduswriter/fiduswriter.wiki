@@ -24,3 +24,5 @@ In some cases further adjustments are needed. If you are running Fidus Writer wi
     > ./manage.py lint
 
 * URLs that are handled by Django views and accesed by JavaScript are prefixed with `/api/` in 3.7. See also [https://github.com/fiduswriter/fiduswriter/wiki/Software-structure#url-routing](https://github.com/fiduswriter/fiduswriter/wiki/Software-structure#url-routing) 
+
+* The title of the bibliography ("Bibliography"/"Works Cited", etc.) is defined via the document template in 3.7. You will need to remove CSS rules in the document styles that refer to `.article-bibliography-header:before` and `.article-bibliography-header::before` which were used to define these up to version 3.6. Also, remove headings such as "Bibliography" from docx/odt template files. As these will now be inserted automatically with the bibliography if there are citation entries in the document.
