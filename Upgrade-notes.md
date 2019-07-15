@@ -38,3 +38,27 @@ In some cases further adjustments are needed. If you are running Fidus Writer wi
 
      > cd fiduswriter/fiduswriter
      > ./manage.py runserver
+
+* The `INSTALLED_APPS` setting in your `configuration.py` file is now called `INSTALLED_PLUGINS` and is no longer an extension of an already existing setting. In `configuration.py` you need to replace this:
+
+
+      try:
+          INSTALLED_APPS
+      except NameError:
+          INSTALLED_APPS = ()
+
+      INSTALLED_APPS += (
+          'one',
+          'two',
+          'three',
+          ...
+      )
+
+With this:
+
+      INSTALLED_PLUGINS = [
+          'one',
+          'two',
+          'three',
+          ...
+      ]
