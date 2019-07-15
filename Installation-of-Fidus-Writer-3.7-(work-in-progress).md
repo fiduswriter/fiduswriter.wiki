@@ -32,7 +32,7 @@ The following instructions can be used to deploy Fidus Writer. They can also be 
 
 If you want to execute a Fidus Writer command on a Fidus Writer project that is not in the current working dir, you can use the `--pythonpath` option like this:
 
-    > fiduswriter runserver --pythonpath /home/fiduswirter/project1
+    > fiduswriter runserver --pythonpath /home/fiduswriter/myproject
 
 If you want to use a configuration file that is called "new_configuration.py" instead of "configuration.py", use the `--settings` option like this:
 
