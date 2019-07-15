@@ -34,7 +34,7 @@ In some cases further adjustments are needed. If you are running Fidus Writer wi
      > cd fiduswriter
      > ./manage.py runserver
 
-The command is now:
+  The command is now:
 
      > cd fiduswriter/fiduswriter
      > ./manage.py runserver
