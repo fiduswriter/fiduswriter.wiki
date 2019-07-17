@@ -62,3 +62,5 @@ With this:
           'three',
           ...
       ]
+
+* `./manage.py init` has been replaced with `./manage.py setup`. It can now be run any number of times without damaging an existing installation. It is automatically run when starting `./manage.py runserver` in DEBUG mode or if the setting `AUTO_SETUP` is set to true. The setting `AUTO_TRANSPILE` has been retired.
