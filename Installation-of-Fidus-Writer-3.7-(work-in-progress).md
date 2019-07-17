@@ -2,9 +2,9 @@
 
 The following instructions can be used to deploy Fidus Writer. They can also be used if you are developing external plugins for Fidus Writer. They are not the recommended way to install Fidus Writer if you are developing Fidus Writer itself.
 
-1. Install Fidus Writer using snap:
+1. Install Fidus Writer using pypi:
 
-    > sudo snap install fiduswriter
+    > pip install fiduswriter
 
 2. Create a Fidus Writer project folder:
 
@@ -18,13 +18,13 @@ The following instructions can be used to deploy Fidus Writer. They can also be 
 
 4. Initiate the database by running:
 
-    > fiduswriter init
+    > fiduswriter setup
 
 5. Create a superuser by running:
 
     > fiduswriter createsuperuser
 
-6. Run the server by running:
+6. Run the server:
 
     > fiduswriter runserver
 
