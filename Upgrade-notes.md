@@ -39,6 +39,8 @@ In some cases further adjustments are needed. If you are running Fidus Writer wi
      > cd fiduswriter/fiduswriter
      > ./manage.py runserver
 
+If you have an installation that already is configured and has data, make sure to move the `configuration.py`-file and the `media`-folder into the inner fiduswriter folder.
+
 * The `INSTALLED_APPS` setting in your `configuration.py` file is no longer an extension of an already existing setting. In `configuration.py` you should replace this:
 
 
@@ -64,3 +66,5 @@ With this:
       ]
 
 * `./manage.py init` has been replaced with `./manage.py setup`. It can now be run any number of times without damaging an existing installation. It is automatically run when starting `./manage.py runserver` in DEBUG mode or if the setting `AUTO_SETUP` is set to true. The setting `AUTO_TRANSPILE` has been retired.
+
+* The setting `SETTINGS_PATHS` has been removed. Delete it in your `configuration.py`.
