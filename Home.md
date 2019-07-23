@@ -7,7 +7,7 @@ Welcome to the fiduswriter wiki!
 
 [[Installation on Ubuntu 18.04]]
 
-[[Advanced Configuration on Debian]]
+[[Advanced Configuration on Debian (outdated)]]
 
 [[Advanced Configuration on Ubuntu]]
 
