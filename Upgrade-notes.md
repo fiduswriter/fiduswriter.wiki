@@ -75,13 +75,17 @@ Do:
      MIDDLEWARE = [
          ...
      ]
-     
+
 To remove an app that is automatically added to INSTALLED_APPS, you can remove it by adding it to REMOVED_APPS:
 
       REMOVED_APPS = [
           'django.contrib.admin',
       ]
 
-* `./manage.py init` has been replaced with `./manage.py setup`. It can now be run any number of times without damaging an existing installation. It is automatically run when starting `./manage.py runserver` in DEBUG mode or if the setting `AUTO_SETUP` is set to true. The setting `AUTO_TRANSPILE` has been retired.
+There is currently no way to remove a middleware that is included by default.
+
+* `./manage.py init` has been replaced by `./manage.py setup`. It can now be run any number of times without damaging an existing installation. It is automatically run when starting `./manage.py runserver` in DEBUG mode or if the setting `AUTO_SETUP` is set to true. The setting `AUTO_TRANSPILE` has been retired.
 
 * The setting `SETTINGS_PATHS` has been removed. Delete it in your `configuration.py`.
+
+* If you have "citation-api-import" in your INSTALLED_APPS, replace it with "citation_api_import".
