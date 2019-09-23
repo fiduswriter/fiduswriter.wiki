@@ -4,7 +4,11 @@ Upgrades between minor and major version numbers (3.5.6 to 3.6.7) does usually r
 
 In some cases further adjustments are needed. If you are running Fidus Writer with custom plugins this will nearly always be the case. See the below notes for specific upgrades for both cases.
 
-**3.6 to 3.7 (draft)**
+**3.6 to 3.7**
+
+* Fidus Writer 3.6 was installed by checking out the Fidus Writer github repository. Fidus Writer 3.7 can now also be installed directly using pip and that is now the recommended way to install it so the documentation refers to it. The old way still works, so you don't have to change your setup necessarily.
+
+* All urls for external services to access are now prefixed `/api/`. So update callback urls you may have with oauth providers, etc. .
 
 * `SERVER_INFO` is gone from the configuration.py file. Move all of your settings to the top level:
 
