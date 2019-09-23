@@ -5,17 +5,17 @@ Welcome to the fiduswriter wiki!
 
 [[Installation using Docker]]
 
-[[Installation on Ubuntu 18.04]]
-
-[[Installation for developers]]
-
-[[Advanced Configuration on Debian (outdated)]]
+[[Installation without Docker on Ubuntu 18.04]]
 
 [[Advanced Configuration on Ubuntu]]
 
 [[Upgrade notes]]
 
+[[Advanced Configuration on Debian (outdated)]]
+
 ## Developer Information
+
+[[Installation for developers]]
 
 [[Develop a plugin]]
 
