@@ -5,7 +5,7 @@ Welcome to the fiduswriter wiki!
 
 [[Installation using Docker]]
 
-[[Installation on Ubuntu 18.04]]
+[[Installation on Ubuntu using a virtual env]]
 
 [[Advanced Configuration on Ubuntu]]
 
