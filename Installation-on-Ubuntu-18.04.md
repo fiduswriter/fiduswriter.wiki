@@ -33,35 +33,32 @@ The following are instructions working on Ubuntu 18.04. Make adjustments as need
 
   > `sudo apt install libjpeg-dev python3-dev python3-pip gettext zlib1g-dev git npm nodejs build-essential`
 
-2. Download the Fidus Writer sources to your computer from github by running:
+2. Install Fidus Writer with the plugins you want. For example to install it with the book and ojs plugins do:
 
-  > `git clone https://github.com/fiduswriter/fiduswriter.git`
+  > `pip install fiduswriter[books,ojs]`
 
-3. Enter the fiduswriter folder:
+3. Create a project folder and enter it:
 
-  > `cd fiduswriter`
+    > `mkdir fiduswriter`
+    > `cd fiduswriter`
 
-4. Switch to the stable version of Fidus Writer:
+4. Get a copy of the configuration file by running:
 
-  > `git checkout master`
+    > `fiduswriter startproject`
 
-5. Install the requirements for running Fidus Writer by typing:
+5. Edit the configuration.py file that was created in your folder. Make sure to add all the plugins you want to `INSTALLED_APPS` (see instructions for individual plugins).
 
-  > `pip3 install -r requirements.txt`
+6. Initiate the database and transpiled files by running:
 
-6. Initialize the Fidus Writer site by typing:
-
-  > `./manage.py init`
-
-  This will take a while.
+    > `fiduswriter setup`
 
 7. Set up an admin user by typing:
 
-  > `./manage.py createsuperuser`
+  > `fiduswriter createsuperuser`
 
 8. Start the Fidus Writer server by typing:
 
-  > `./manage.py runserver`
+  > `fiduswriter runserver`
 
 9. In your browser, navigate to http://localhost:8000/ and log in.
 
@@ -115,45 +112,26 @@ To make any kinds of configurations to how your server is running, copy the file
 
   Instead of starting the server with:
 
-  > `./manage.py runserver`
+  > `fiduswriter runserver`
 
   Specify the port number like this:
 
-  > `./manage.py runserver 9000`
+  > `fiduswriter runserver 9000`
 
   9000 is the port number that this server listens on.
 
 ### Upgrade:
 
-  1. Before upgrading, make a copy of your database and the media folder, then update
-  all your documents to the latest document version. To do that, an administrator needs
-  to navigate to `/admin/maintenance/` on your server using a browser and click the
-  update button.
+  1. Before upgrading, make a copy of your database and the media folder and the configuration.py file.
 
-  2. Download the updated sources. If you have installed Fidus Writer from github and the upgrade is minor, the command will likely be:
+  2. Upgrade Fidus Writer and its plugins. If you want the books and ojs plugins, do:
 
-    > `git pull`
+    > `pip install fiduswriter[ojs,books] --upgrade`
 
-  3. To install any new python packages you need to run:
+  4. If there are changes to the JavaScript source code of Fidus Writer or the databases, you need to run:
 
-  > source venv/bin/activate
+  > `fiduswriter setup`
 
-  > pip3 install -r requirements.txt
+  5. Restart your Fidus Writer server.
 
-  4. If there are changes to the JavaScript source code of Fidus Writer, you need to run:
-
-  > `./manage.py transpile`
-
-  5. If there are changes to translations, you need to run:
-
-  > `./manage.py compilemessages`
-
-  6. If there are changes to the database models, you need to run:
-
-  > `./manage.py migrate`
-
-  7. On a production server additionally:
-
-  > `./manage.py collectstatic`  
-
-  8. Update all the documents again to the latest document version. An administrator needs to navigate to `/document/maintenance/` on your server using a browser. Or look for the maintenance link at the bottom of your admin page.
+  6. Update all the documents again to the latest document version. An administrator needs to navigate to `/document/maintenance/` on your server using a browser. Or look for the maintenance link at the bottom of your admin page.
