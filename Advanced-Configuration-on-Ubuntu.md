@@ -1,8 +1,8 @@
-(Tested with Ubuntu 18.04)
+(Tested with Ubuntu 18.04 and Fidus Writer 3.7)
 
-To start, follow the [simple install instructions](https://github.com/fiduswriter/fiduswriter#simple-install). This makes you be able to run Fidus Writer for testing purposes on port 8000. To get this setup to be more stable, follow these instructions.
+To start, follow the [install instructions](https://github.com/fiduswriter/fiduswriter/wiki/Installation-on-Ubuntu-18.04). This makes you be able to run Fidus Writer for testing purposes on port 8000. To get this setup to be more stable, follow these instructions.
 
-We assume here that you install everythign using the user `ubuntu` and that you put the `fiduswriter`- folder in your home folder (so the path is `/home/ubuntu/fiduswriter`). Adjust these instructions as needed.
+We assume here that you install everything using the user `ubuntu` and that you put the `fiduswriter`- folder in your home folder (so the path is `/home/ubuntu/fiduswriter`). Adjust these instructions as needed.
 
 ## Automatic restart of server
 
@@ -16,7 +16,7 @@ We assume here that you install everythign using the user `ubuntu` and that you 
 
         #!/bin/bash
         source /home/ubuntu/venv/bin/activate
-        /home/ubuntu/fiduswriter/manage.py runserver $1
+        fiduswriter --pythonpath /home/ubuntu/fiduswriter/ runserver $1
 
 3. Make the script executable:
 
@@ -39,7 +39,7 @@ We assume here that you install everythign using the user `ubuntu` and that you 
 
 Now Fidus Writer should always run on port 8000. You can try to kill it and see whether supervisor starts a new instance by running:
 
-    sudo killall python
+    sudo killall fiduswriter
 
 To stop fiduswriter run:
 
@@ -88,16 +88,16 @@ And to start it again run:
 
 1. In the `configuration.py` file in your fiduswriter folder, specify where static files are to be collected:
 
-        STATIC_ROOT = '/home/fidus/django-static/'
+        STATIC_ROOT = '/home/ubuntu/django-static/'
 
-2. Run this every time you update the sources after transpiling them:
+2. Run this every time you update the version of Fidus writer or any of its dependencies from within the virtual env and inside your project folder:
 
-    > `./manage.py collectstatic`
+    > `fiduswriter setup`
 
 3. In `/etc/nginx/sites-available/fidus` add information directives to serve the static files directly with a never expire header:
 
         location /static/ {
-            alias /home/fidus/django-static/;
+            alias /home/ubuntu/django-static/;
             expires max;
         }
 
@@ -221,15 +221,11 @@ pip install qrcode
 ```
 3. Also add this code to configuration.py:
 ```
-try:
-    MIDDLEWARE
-except NameError:
-    MIDDLEWARE = ()
 
-MIDDLEWARE += (
+MIDDLEWARE = [
    'django.contrib.auth.middleware.AuthenticationMiddleware',
    'django_otp.middleware.OTPMiddleware'
-)
+]
 
 OTP_TOTP_ISSUER = 'Fidus Writer' # Add your own organization here
 ```
@@ -244,7 +240,7 @@ class FidusConfig(AdminConfig):
 5. Run:
 
 ```
-./manage.py migrate
+fiduswriter setup
 ```
 
 6. Restart Fidus Writer.
@@ -259,6 +255,6 @@ class FidusConfig(AdminConfig):
 ```
 10. Below the INSTALLED_APPS section, add this in configuration.py:
 ```
-INSTALLED_APPS.remove('django.contrib.admin')
+REMOVED_APPS = ['django.contrib.admin']
 ```
 11. Restart Fidus Writer.
