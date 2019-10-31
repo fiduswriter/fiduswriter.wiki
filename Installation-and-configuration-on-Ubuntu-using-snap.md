@@ -204,3 +204,11 @@ And also enable this line:
 ```
 REMOVED_APPS = ['django.contrib.admin']
 ```
+
+## Disable languagetool or use languagetool running on a different server:
+
+1. Run the Fidus Writer configuration tool again:
+
+    > `sudo fiduswriter.configure`
+
+2. Remove `LT_PORT` or set it to False if you don't want to run languagetool on this machine. Set it to another value to change its port value. If you disabled the port, also remove the corresponding plugin from `INSTALLED_APPS` or add the address of another languagetool instance as `LT_URL`.
