@@ -1,6 +1,6 @@
 First install the Fidus Writer snap:
 
-    > `sudo snap install fiduswriter`
+    sudo snap install fiduswriter
 
 This makes you be able to run Fidus Writer on port 4386. To serve Fidus Writer to the internet, follow these instructions.
 
