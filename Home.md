@@ -2,12 +2,11 @@ Welcome to the fiduswriter wiki!
 
 
 ***
+[[Installation and configuration on Ubuntu using snap]]
 
 [[Installation using Docker]]
 
 [[Installation on Ubuntu using a virtual env]]
-
-[[Advanced Configuration on Ubuntu]]
 
 [[Upgrade notes]]
 
