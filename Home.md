@@ -1,4 +1,4 @@
-Welcome to the fiduswriter wiki!
+Welcome to the Fidus Writer wiki! Below you can find links to the different ways you can install and configure Fidus Writer.
 
 
 ***
