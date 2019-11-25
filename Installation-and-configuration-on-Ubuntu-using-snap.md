@@ -45,22 +45,14 @@ This makes you be able to run Fidus Writer on port 4386. To serve Fidus Writer t
 
 ## Serve static files with never-expire headers on NGINX.
 
-1. Run the Fidus Writer configuration tool and specify where static files are to be collected:
-
-    > `sudo fiduswriter.configure`
-
-Uncomment the part about STATIC_ROOT and specify the directory like this:
-
-        STATIC_ROOT = '/home/ubuntu/django-static/'
-
-2. In `/etc/nginx/sites-available/fidus` add information directives to serve the static files directly with a never expire header:
+1. In `/etc/nginx/sites-available/fidus` add information directives to serve the static files directly with a never expire header:
 
         location /static/ {
-            alias /home/ubuntu/django-static/;
+            alias /var/snap/fiduswriter/current/static-collected/;
             expires max;
         }
 
-4. Restart NGINX:
+2. Restart NGINX:
 
     > `sudo service nginx restart`
 
@@ -72,7 +64,7 @@ Uncomment the part about STATIC_ROOT and specify the directory like this:
 
 2. Create a dir for letsencrypt:
 
-    > `mkdir /home/ubuntu/letsencrypt`
+    > `mkdir /var/www/letsencrypt`
 
 3. Change your nginx configuration to be able to receive letsencrypt requests:
 
@@ -83,7 +75,7 @@ Uncomment the part about STATIC_ROOT and specify the directory like this:
             server_name [SERVER_ADDRESS];
 
             location /.well-known/acme-challenge {
-                root /home/ubuntu/letsencrypt;
+                root /var/www/letsencrypt;
             }
 
             location / {
@@ -105,26 +97,22 @@ Uncomment the part about STATIC_ROOT and specify the directory like this:
 
     > `sudo service nginx restart`
 
-5. Set a locale temporarily (due to bug in Ubuntu 16.04)
-
-    > export LC_ALL="C"
-
-6. Initiate certification process/installation:
+5. Initiate certification process/installation:
 
     > `sudo /opt/letsencrypt/letsencrypt-auto certonly`
 
-    Choose: `Place files in webroot directory (webroot)` -> [SERVER_ADDRESS] -> `Enter a new web root` -> `/home/ubuntu/letsencrypt`
+    Choose: `Place files in webroot directory (webroot)` -> [SERVER_ADDRESS] -> `Enter a new web root` -> `/var/www/letsencrypt`
 
-7. Start crontab editor:
+6. Start crontab editor:
 
     > `sudo crontab -e`
 
-8. In the editor, add lines for getting new certificate and restarting nginx:
+7. In the editor, add lines for getting new certificate and restarting nginx:
 
-        30 2 * * 1 /opt/letsencrypt/letsencrypt-auto renew --webroot-path /home/ubuntu/letsencrypt >> /var/log/le-renew.log
+        30 2 * * 1 /opt/letsencrypt/letsencrypt-auto renew --webroot-path /var/www/letsencrypt >> /var/log/le-renew.log
         35 2 * * 1 /etc/init.d/nginx reload
 
-9. Change nginx configuration file:
+8. Change nginx configuration file:
 
     `/etc/nginx/sites-available/fidus`:
 
@@ -137,7 +125,7 @@ Uncomment the part about STATIC_ROOT and specify the directory like this:
             ssl_certificate_key /etc/letsencrypt/live/[SERVER_ADDRESS]/privkey.pem;
 
             location /.well-known/acme-challenge {
-                root /home/ubuntu/letsencrypt;
+                root /var/www/letsencrypt;
             }
 
             location / {
@@ -161,7 +149,7 @@ Uncomment the part about STATIC_ROOT and specify the directory like this:
             return 301 https://$host$request_uri;
         }
 
-10. Restart nginx:
+9. Restart nginx:
 
     > `sudo service nginx restart`
 
