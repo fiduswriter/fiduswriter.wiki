@@ -199,7 +199,7 @@ And to start it again run:
         server {
             listen 80;
             server_name [SERVER_ADDRESS];
-            return 301 https://$host$request_uri;
+            return 308 https://$host$request_uri;
         }
 
 10. Restart nginx:
