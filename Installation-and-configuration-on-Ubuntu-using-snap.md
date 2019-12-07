@@ -146,7 +146,7 @@ This makes you be able to run Fidus Writer on port 4386. To serve Fidus Writer t
         server {
             listen 80;
             server_name [SERVER_ADDRESS];
-            return 301 https://$host$request_uri;
+            return 308 https://$host$request_uri;
         }
 
 9. Restart nginx:
