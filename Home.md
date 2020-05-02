@@ -7,6 +7,8 @@ Welcome to the Fidus Writer wiki! Below you can find links to the different ways
 
 [[Installation and configuration on Ubuntu using snap]]
 
+[[Setting up a login provider]]
+
 **Medium:**
 
 [[Installation using Docker]]
