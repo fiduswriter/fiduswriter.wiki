@@ -8,7 +8,7 @@ This makes you be able to run Fidus Writer on port 4386. To serve Fidus Writer t
 
 1. Install nginx:
 
-    > `sudo apt-get install nginx`
+    > `sudo apt install nginx`
 
 2. Add a configuration file for fidus, where `[SERVER_ADDRESS]` is the address of your server:
 
@@ -58,100 +58,17 @@ This makes you be able to run Fidus Writer on port 4386. To serve Fidus Writer t
 
 ## Proxy over Https using a free certificate from letsencrypt
 
-1. Install letsencrypt:
+1. Set up proxying over NGINX using the above instructions.
 
-    > `sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt`
+2. Install certbot:
 
-2. Create a dir for letsencrypt:
+    > `sudo apt install certbot python3-certbot-nginx`
 
-    > `mkdir /var/www/letsencrypt`
+3. Apply and install a certificate:
 
-3. Change your nginx configuration to be able to receive letsencrypt requests:
+    > `sudo certbot --nginx -d [SERVER_ADDRESS]`
 
-    `/etc/nginx/sites-available/fidus`:
-
-        server {
-            listen 80;
-            server_name [SERVER_ADDRESS];
-
-            location /.well-known/acme-challenge {
-                root /var/www/letsencrypt;
-            }
-
-            location / {
-                proxy_pass http://127.0.0.1:4386;
-                proxy_set_header X-Real-IP $remote_addr;
-                proxy_set_header Host $host;
-                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-                proxy_set_header X-Forwarded-Proto $scheme;
-
-                # WebSocket support (nginx 1.4)
-                proxy_http_version 1.1;
-                proxy_set_header Upgrade $http_upgrade;
-                proxy_set_header Connection "upgrade";
-            }
-
-        }
-
-4. Restart nginx:
-
-    > `sudo service nginx restart`
-
-5. Initiate certification process/installation:
-
-    > `sudo /opt/letsencrypt/letsencrypt-auto certonly`
-
-    Choose: `Place files in webroot directory (webroot)` -> [SERVER_ADDRESS] -> `Enter a new web root` -> `/var/www/letsencrypt`
-
-6. Start crontab editor:
-
-    > `sudo crontab -e`
-
-7. In the editor, add lines for getting new certificate and restarting nginx:
-
-        30 2 * * 1 /opt/letsencrypt/letsencrypt-auto renew --webroot-path /var/www/letsencrypt >> /var/log/le-renew.log
-        35 2 * * 1 /etc/init.d/nginx reload
-
-8. Change nginx configuration file:
-
-    `/etc/nginx/sites-available/fidus`:
-
-        server {
-            listen 443;
-            server_name [SERVER_ADDRESS];
-
-            ssl on;
-            ssl_certificate /etc/letsencrypt/live/[SERVER_ADDRESS]/fullchain.pem;
-            ssl_certificate_key /etc/letsencrypt/live/[SERVER_ADDRESS]/privkey.pem;
-
-            location /.well-known/acme-challenge {
-                root /var/www/letsencrypt;
-            }
-
-            location / {
-                proxy_pass http://127.0.0.1:4386;
-                proxy_set_header X-Real-IP $remote_addr;
-                proxy_set_header Host $host;
-                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-                proxy_set_header X-Forwarded-Proto $scheme;
-
-                # WebSocket support (nginx 1.4)
-                proxy_http_version 1.1;
-                proxy_set_header Upgrade $http_upgrade;
-                proxy_set_header Connection "upgrade";
-            }
-
-        }
-
-        server {
-            listen 80;
-            server_name [SERVER_ADDRESS];
-            return 308 https://$host$request_uri;
-        }
-
-9. Restart nginx:
-
-    > `sudo service nginx restart`
+4. Answer the various questions certbot asks you.
 
 ## Adding Two factor authentication to the admin page
 
