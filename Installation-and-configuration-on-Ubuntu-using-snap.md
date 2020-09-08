@@ -22,6 +22,7 @@ This makes you be able to run Fidus Writer on port 4386. To serve Fidus Writer t
                 proxy_set_header X-Real-IP $remote_addr;
                 proxy_set_header Host $host;
                 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                proxy_set_header X-Forwarded-Proto $scheme;
 
                  # WebSocket support (nginx 1.4)
                 proxy_http_version 1.1;
