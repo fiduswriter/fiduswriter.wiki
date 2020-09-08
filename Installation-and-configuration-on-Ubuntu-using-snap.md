@@ -17,6 +17,12 @@ This makes you be able to run Fidus Writer on port 4386. To serve Fidus Writer t
         server {
             listen 80;
             server_name [SERVER_ADDRESS];
+
+            location /static/ {
+                alias /var/snap/fiduswriter/current/static-collected/;
+                expires max;
+            }
+
             location / {
                 proxy_pass http://127.0.0.1:4386;
                 proxy_set_header X-Real-IP $remote_addr;
@@ -43,19 +49,6 @@ This makes you be able to run Fidus Writer on port 4386. To serve Fidus Writer t
 5. Run the Fidus Writer configuration tool and add the SERVER_ADDRESS as one of the accepted addresses of the page in ALLOWED_HOSTS in the fidus writer configuration:
 
     > `sudo fiduswriter.configure`
-
-## Serve static files with never-expire headers on NGINX.
-
-1. In `/etc/nginx/sites-available/fidus` add information directives to serve the static files directly with a never expire header:
-
-        location /static/ {
-            alias /var/snap/fiduswriter/current/static-collected/;
-            expires max;
-        }
-
-2. Restart NGINX:
-
-    > `sudo service nginx restart`
 
 ## Proxy over Https using a free certificate from letsencrypt
 
