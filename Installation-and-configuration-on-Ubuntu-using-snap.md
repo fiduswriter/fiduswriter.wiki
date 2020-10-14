@@ -34,6 +34,7 @@ This makes you be able to run Fidus Writer on port 4386. To serve Fidus Writer t
                 proxy_http_version 1.1;
                 proxy_set_header Upgrade $http_upgrade;
                 proxy_set_header Connection "upgrade";
+                client_max_body_size 8M;
             }
 
         }
