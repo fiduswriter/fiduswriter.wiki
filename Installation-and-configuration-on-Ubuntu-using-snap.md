@@ -16,6 +16,7 @@ This makes you be able to run Fidus Writer on port 4386. To serve Fidus Writer t
 
         server {
             listen 80;
+            listen [::]:80; # IPV6
             server_name [SERVER_ADDRESS];
 
             location /static/ {
