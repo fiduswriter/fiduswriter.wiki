@@ -11,7 +11,7 @@ Welcome to the Fidus Writer wiki! Below you can find links to the different ways
 
 **Medium:**
 
-[[Installation using Docker]]
+[[Installation using Docker]] (Out of date)
 
 **Experts only:**
 
