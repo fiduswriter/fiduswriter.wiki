@@ -46,7 +46,7 @@ The following are instructions working on Ubuntu 18.04. Make adjustments as need
 
     > `fiduswriter startproject`
 
-5. Edit the configuration.py file that was created in your folder. Make sure to add all the plugins you want to `INSTALLED_APPS` (see instructions for individual plugins).
+5. Edit the configuration.py file that was created in your folder. Make sure to add all the plugins you want to `INSTALLED_APPS` (see instructions for individual plugins). If you want non-administrative users to have access to the template screen, then add `"user_template_manager"` to `INSTALLED_APPS` as well.
 
 6. Initiate the database and transpiled files by running:
 
