@@ -97,7 +97,13 @@ OTP_TOTP_ISSUER = 'Fidus Writer' # Add your own organization here
 
     > `sudo fiduswriter.configure`
 
-6. Enable these lines INSTALLED_APPS:
+6. Create a file `/var/snap/fiduswriter/current/two_factor_authentication.py` and add this content to it:
+from django.contrib.admin.apps import AdminConfig
+
+class FidusConfig(AdminConfig):
+    default_site = 'django_otp.admin.OTPAdminSite'
+
+7. Enable these lines INSTALLED_APPS:
 ```
 'two_factor_authentication.FidusConfig',
 ```
