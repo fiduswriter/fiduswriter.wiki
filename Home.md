@@ -23,6 +23,8 @@ Welcome to the Fidus Writer wiki! Below you can find links to the different ways
 
 [[Advanced Configuration on Debian (outdated)]]
 
+[[Convert from regular install to snap]]
+
 ## Developer Information
 
 [[Installation for developers]]
