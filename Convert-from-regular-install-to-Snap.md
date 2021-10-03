@@ -23,4 +23,4 @@ mysqldump --no-tablespaces -u fiduswriter fiduswriter --password > export.sql
 sudo fiduswriter.mysql-client fiduswriter < export.sql
 ```
 
-7. Set NGINX to proxy to port 4386.
+7. Set NGINX to proxy to port 4386. Change the alias setting for `/static/` to `alias /var/snap/fiduswriter/current/static-collected/;`.
