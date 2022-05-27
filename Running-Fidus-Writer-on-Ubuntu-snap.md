@@ -3,7 +3,7 @@
 ```
 sudo snap install fiduswriter
 ```
-2. Create a login user by running the following command in a terminal:
+2. Now you can access your copy of Fidus Writer by navigating to http://localhost:4386 in your web browser. Click on "Sign up" to create a new user. Alternatively, you can create a new user by running the following command in a terminal:
 
 ```
 sudo fiduswriter.createsuperuser
@@ -11,6 +11,6 @@ sudo fiduswriter.createsuperuser
 
 It will ask you for the username and password of the user you want to create.
 
-3. Now you can access your copy of Fidus Writer by navigating to http://localhost:4386 in your web browser and logging in with the user you created in step 2.
+3.  Log in with the user you created in step 2.
 
 
