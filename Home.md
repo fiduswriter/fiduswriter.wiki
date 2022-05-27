@@ -5,6 +5,8 @@ Welcome to the Fidus Writer wiki! Below you can find links to the different ways
 
 **Easy:**
 
+[[Running Fidus Writer on Ubuntu snap]]
+
 [[Installation and configuration on Ubuntu using snap]]
 
 [[Setting up a login provider]]
