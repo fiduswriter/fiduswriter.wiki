@@ -54,7 +54,7 @@ This makes you be able to run Fidus Writer on port 4386. To serve Fidus Writer t
 
 6. Block access to port 4386 from the outside:
 
-    > `sudo ufw deny 8080`
+    > `sudo ufw deny 4386`
 
 ## Proxy over Https using a free certificate from letsencrypt
 
