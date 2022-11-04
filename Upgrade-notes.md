@@ -4,6 +4,12 @@ Upgrades between minor and major version numbers (3.5.6 to 3.6.7) does usually r
 
 In some cases further adjustments are needed. If you are running Fidus Writer with custom plugins this will nearly always be the case. See the below notes for specific upgrades for both cases.
 
+**3.10 to 3.11**
+
+* In JavaScript, the syntax for loading CSS files has changed. Instead of `ensureCSS(['filename1.css', 'filename2.css', ...])` or `ensureCSS('filename.css')`, use instead: `ensureCSS([staticUrl('css/filename1.css'), staticUrl('css/filename2.css), ...])` or `ensureCSS(staticUrl('css/filename.css'))`.
+
+* `proxy_views.py`: This file is deprecated (will be removed in a future version). Use asynchronous Django views instead.
+
 **3.6 to 3.7**
 
 * Fidus Writer 3.6 was installed by checking out the Fidus Writer github repository. Fidus Writer 3.7 can now also be installed directly using pip and that is now the recommended way to install it so the documentation refers to it. The old way still works, so you don't have to change your setup necessarily.
