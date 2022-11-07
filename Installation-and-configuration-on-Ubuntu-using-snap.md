@@ -4,6 +4,14 @@ First install the Fidus Writer snap:
 
 This makes you be able to run Fidus Writer on port 4386. To serve Fidus Writer to the internet, follow these instructions.
 
+## Set up an admin account
+
+After installing the Fidus Writer snap, on the command line, run this on the command line:
+
+```
+sudo fiduswriter.createsuperuser
+```
+
 ## Proxy Fidus Writer on port 80 using nginx
 
 1. Install nginx:
