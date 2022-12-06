@@ -11,21 +11,19 @@ Welcome to the Fidus Writer wiki! Below you can find links to the different ways
 
 [[Setting up a login provider]]
 
-**Medium:**
-
-[[Installation using Docker]] (Out of date)
-
 **Experts only:**
 
 [[Installation on Ubuntu using a virtual env]]
 
 [[Advanced Configuration on Ubuntu using virtual env]]
 
+[[Convert from regular install to snap]]
+
 [[Upgrade notes]]
 
-[[Advanced Configuration on Debian (outdated)]]
+[[Advanced Configuration on Debian]] (Out of date)
 
-[[Convert from regular install to snap]]
+[[Installation using Docker]] (Out of date)
 
 ## Developer Information
 
