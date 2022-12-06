@@ -1,5 +1,7 @@
 # Advanced Configuration
 
+**These instructions are not up-to-date.**
+
 ## Starting fiduswriter at boot
 As fiduswriter runs in a python instance, the instance needs to be activated before starting the server. This can be done with a boot script.  Some methods of accomplishing this on different operating systems are shown below:
 
