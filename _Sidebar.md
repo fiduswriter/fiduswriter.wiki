@@ -1,0 +1,29 @@
+**Easy:**
+
+[[Running Fidus Writer on Ubuntu snap]]
+
+[[Installation and configuration on Ubuntu using snap]]
+
+[[Setting up a login provider]]
+
+**Experts only:**
+
+[[Installation on Ubuntu using a virtual env]]
+
+[[Advanced Configuration on Ubuntu using virtual env]]
+
+[[Convert from regular install to snap]]
+
+[[Upgrade notes]]
+
+[[Advanced Configuration on Debian]] (Out of date)
+
+[[Installation using Docker]] (Out of date)
+
+## Developer Information
+
+[[Installation for developers]]
+
+[[Develop a plugin]]
+
+[[Software structure]]
