@@ -1,4 +1,11 @@
+**These instructions are only meant for Fidus Writer developers and are only updated when we know that there are new developers. They can therefore be out of date every now and then. Please file an issue if that is the case for you and you want to do some Fidus Writer related development.**
+
+
 **Please make sure, that you only use root permissions where advised. Otherwise, the installation will fail!**
+
+
+**Note 2022-12-18:** Fidus Writer currently requires Node 18+, which is present in Ubuntu 22.10+. For running it on previous versions of Ubuntu, you will additionally need to install a newer version of Node than what is included in the official packages.
+
 
 Create a virtual environment
 ----
