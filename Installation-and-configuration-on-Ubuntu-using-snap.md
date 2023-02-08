@@ -12,6 +12,28 @@ After installing the Fidus Writer snap, on the command line, run this on the com
 sudo fiduswriter.createsuperuser
 ```
 
+## Activate plugins
+
+The Fidus Writer snap comes with all generic plugins hosted in the fiduswriter organization. In order to activate a plugin run `sudo fiduswriter.configure` and remove the `#` mark at the start of the line of the plugin you want under `INSTALLED_APPS`. For example, if you want to activate the `book` and `ojs` plugins and none of the other plugins, change the text in the editor to this:
+
+```python
+...
+INSTALLED_APPS = [
+    # 'user_template_manager',
+    'book',
+    # 'citation_api_import',
+    # 'languagetool',
+    'ojs',
+    # 'phplist',
+    # 'gitrepo_export',
+    # 'website',
+]
+...
+```  
+
+You can leave the editor by pressing CTRL+X, answer "Y" when asked whether to save the file and then wait while migrations are run and JavaScript files transpiled.
+
+
 ## Proxy Fidus Writer on port 80 using nginx
 
 1. Install nginx:
