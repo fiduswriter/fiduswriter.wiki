@@ -33,6 +33,29 @@ INSTALLED_APPS = [
 
 You can leave the editor by pressing CTRL+X, answer "Y" when asked whether to save the file and then wait while migrations are run and JavaScript files transpiled.
 
+## Allow access from other computers
+
+Initially, you can only access the Fidus Writer installation from the same machine that you run it on. If you want to allow access from other parts of the internet or your local area network, do the following:
+
+1. Edit the Fidus Writer configuration:
+
+     > `sudo fiduswriter.configure`
+
+2. Move the arrow keys downward until you find the section called `ALLOWED_HOSTS`. Add your domain name or IP number to it. For example like this:
+
+     > ALLOWED_HOSTS = [
+     >    'myfiduswriter.com',
+     >    '193.75.75.193',
+     > ]
+
+3. Continue moving down through the file until you find the section called `CSRF_TRUSTED_ORIGINS`. Also add your domain name or IP number there. Note that you also need to add whether you use HTTP or https there. An entry can for example look like this:
+
+     > CSRF_TRUSTED_ORIGINS = [
+     >    'https://myfiduswriter.com',
+     >     'http://193.75.75.193',
+     > ]
+
+4. Exit the configuration editor by hitting CTRL+X and accepting for the new configuration to be saved.
 
 ## Proxy Fidus Writer on port 80 using nginx
 
