@@ -13,4 +13,6 @@ It will ask you for the username and password of the user you want to create.
 
 3.  Log in with the user you created in step 2.
 
+**Note:** You will not be able to access the site from anywhere else on the internet. To give access from other places, look at [[Installation and configuration on Ubuntu using snap]].
+
 
