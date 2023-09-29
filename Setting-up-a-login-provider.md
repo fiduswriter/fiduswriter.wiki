@@ -1,4 +1,4 @@
-We are using Django-allauth for logins. Read the instructions for individual login providers here: https://django-allauth.readthedocs.io/en/latest/providers.html
+We are using Django-allauth for logins. Read the instructions for individual login providers here: https://django-allauth.readthedocs.io/en/latest/socialaccount/providers/index.html
 
 The redirect URI needs to be modified slightly from the one listed in the django-allauth documentation. The format is:
 
