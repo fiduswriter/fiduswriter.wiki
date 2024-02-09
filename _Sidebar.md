@@ -6,6 +6,8 @@
 
 [[Setting up a login provider]]
 
+[[Modify footer links]]
+
 **Fidus Writer developers only:**
 
 [[Installation on Ubuntu using a virtual env]]
