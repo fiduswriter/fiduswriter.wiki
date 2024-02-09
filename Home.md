@@ -11,6 +11,8 @@ Welcome to the Fidus Writer wiki! Below you can find links to the different ways
 
 [[Setting up a login provider]]
 
+[[Modify footer links]]
+
 **Fidus Writer developers only:**
 
 [[Installation on Ubuntu using a virtual env]]
