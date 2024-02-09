@@ -36,7 +36,7 @@ FOOTER_LINKS = [
 ]
 ```
 
-3. Modify the list of links as you want. For example, if you have created a flat page called "impressum" and you want a link to it at the bottom, add this to the list of links:
+3. Modify the list of links as you want. For example, if you have created a flat page with URL "/impressum/" and you want a link to it at the bottom, add this to the list of links:
 
 ```py
 {
