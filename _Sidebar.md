@@ -8,6 +8,8 @@
 
 [[Modify footer links]]
 
+[[Add branding logo to login pages]]
+
 **Fidus Writer developers only:**
 
 [[Installation on Ubuntu using a virtual env]]
