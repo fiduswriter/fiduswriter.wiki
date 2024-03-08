@@ -13,6 +13,8 @@ Welcome to the Fidus Writer wiki! Below you can find links to the different ways
 
 [[Modify footer links]]
 
+[[Add branding logo to login pages]]
+
 **Fidus Writer developers only:**
 
 [[Installation on Ubuntu using a virtual env]]
