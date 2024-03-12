@@ -1,3 +1,5 @@
+**The below instructions are likely outdated, although they have not been tested recently. You need recent versions of both Node and Python to run Fidus Writer. See requirements in the CI runner files.**
+
 These instructions are meant for developers who work on the development version of the Fidus Writer source code.
 
 **Please make sure, that you only use root permissions where advised. Otherwise, the installation will fail!**
