@@ -123,6 +123,12 @@ Initially, you can only access the Fidus Writer installation from the same machi
 
 4. Answer the various questions certbot asks you.
 
+5. Run `fiduswriter.configure` and ensure that the configuration contains this setting:
+
+```
+ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
+```
+
 ## Adding Two factor authentication to the admin page
 
 1. Run the Fidus Writer configuration tool:
