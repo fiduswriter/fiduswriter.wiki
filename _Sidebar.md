@@ -10,6 +10,8 @@
 
 [[Add branding logo to login pages]]
 
+[[Using a load balancer]]
+
 **Fidus Writer developers only:**
 
 [[Installation on Ubuntu using a virtual env]]

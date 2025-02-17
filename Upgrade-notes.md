@@ -4,6 +4,24 @@ Upgrades between minor and major version numbers (3.5.6 to 3.6.7) does usually r
 
 In some cases further adjustments are needed. If you are running Fidus Writer with custom plugins this will nearly always be the case. See the below notes for specific upgrades for both cases.
 
+**3.11 to 4.0**
+
+* There is a new plugin called "fiduswriter-pandoc". After installing it, you can use it to convert your documents to other
+formats. The plugin is not enabled by default.
+
+To enable it, running in the browser, add `'pandoc'` to the `INSTALLED_APPS` setting in your `configuration.py` file.
+
+Alternaitvely, if you instead want to connect with a pandoc server, add `'pandoc_on_server'` to `INSTALLED_APPS` and add
+the following to your `configuration.py` file:
+
+    PANDOC_SERVER = 'http://your-pandoc-server:port'
+
+* The settings `WS_PORTS` and `PORT` have been replaced by `PORTS`. The `runserver` management command will run on all the ports
+specified in `PORTS`. If you have a custom setup, you will need to adjust your `configuration.py` file. Note that if you have
+more than one port specified in `PORTS`, the websocket connection used in any particular document will be deterministically
+chosen based on the document id. This means that if you have a setup with multiple threads running behind a load balancer,
+you will need to adjust your settings. See also [[Using a load balancer]].
+
 **3.10 to 3.11**
 
 * In JavaScript, the syntax for loading CSS files has changed. Instead of `ensureCSS(['filename1.css', 'filename2.css', ...])` or `ensureCSS('filename.css')`, use instead: `ensureCSS([staticUrl('css/filename1.css'), staticUrl('css/filename2.css), ...])` or `ensureCSS(staticUrl('css/filename.css'))`.
@@ -33,7 +51,7 @@ In some cases further adjustments are needed. If you are running Fidus Writer wi
 
     > ./manage.py lint
 
-* URLs that are handled by Django views and accesed by JavaScript are prefixed with `/api/` in 3.7. See also [https://github.com/fiduswriter/fiduswriter/wiki/Software-structure#url-routing](https://github.com/fiduswriter/fiduswriter/wiki/Software-structure#url-routing) 
+* URLs that are handled by Django views and accesed by JavaScript are prefixed with `/api/` in 3.7. See also [https://github.com/fiduswriter/fiduswriter/wiki/Software-structure#url-routing](https://github.com/fiduswriter/fiduswriter/wiki/Software-structure#url-routing)
 
 * The title of the bibliography ("Bibliography"/"Works Cited", etc.) is defined via the document template in 3.7. You will need to remove CSS rules in the document styles that refer to `.article-bibliography-header:before` and `.article-bibliography-header::before` which were used to define these up to version 3.6. Also, remove headings such as "Bibliography" from docx/odt template files. As these will now be inserted automatically with the bibliography if there are citation entries in the document.
 

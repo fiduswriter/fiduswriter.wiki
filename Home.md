@@ -15,6 +15,8 @@ Welcome to the Fidus Writer wiki! Below you can find links to the different ways
 
 [[Add branding logo to login pages]]
 
+[[Using a load balancer]]
+
 **Fidus Writer developers only:**
 
 [[Installation on Ubuntu using a virtual env]]
