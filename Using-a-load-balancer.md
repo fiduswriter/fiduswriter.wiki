@@ -49,8 +49,8 @@ PORTS = [
 
 The external ports/domains will also have to be configure in the load balancer.
 
-2. The load balancer has to be configured to make sure that the websocket connection is handled correctly.
-In the case of NGINX, a setupo with different external ports would look like this:
+2a. The load balancer has to be configured to make sure that the websocket connection is handled correctly.
+In the case of NGINX, a setup with different external ports would look like this:
 
 ```nginx
 
@@ -116,8 +116,8 @@ server {
       }
 
     listen 443 ssl; # managed by Certbot
-    ssl_certificate /etc/letsencrypt/live/staging.fiduswriter.org/fullchain.pem; # managed by Certbot
-    ssl_certificate_key /etc/letsencrypt/live/staging.fiduswriter.org/privkey.pem; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/fiduswriter.com/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/fiduswriter.com/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
     ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
 }
@@ -143,3 +143,133 @@ internal port.
 
 The `least_conn` directive is used to make sure that the load balancer sends the request to the server with the least
 connections. This is important to make sure that the websocket connection is handled correctly.
+
+2b. If on the other hand you want to use different sub domains for each websocket, a configuration file could look like this:
+
+```nginx
+
+upstream backend {
+     least_conn;
+     server 127.0.0.1:8000;
+     server 127.0.0.1:8001;
+     server 127.0.0.1:8002;
+     server 127.0.0.1:8003;
+}
+
+map $host $internal_port {
+    ws1.fiduswriter.com 8000;
+    ws2.fiduswriter.com 8001;
+    ws3.fiduswriter.com 8002;
+    ws4.fiduswriter.com 8003;
+    default 8000;  # Fallback
+}
+
+server {
+     server_name ws1.fiduswriter.com ws2.fiduswriter.com ws3.fiduswriter.com ws4.fiduswriter.com;
+
+     location / {
+            proxy_pass http://127.0.0.1:$internal_port;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "Upgrade";
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+
+        listen 443 ssl; # managed by Certbot
+        ssl_certificate /etc/letsencrypt/live/fiduswriter.com/fullchain.pem; # managed by Certbot
+        ssl_certificate_key /etc/letsencrypt/live/fiduswriter.com/privkey.pem; # managed by Certbot
+        include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+        ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+    }
+
+    server {
+        server_name fiduswriter.com;
+        #error_page 400 401 402 403 404 405 500 501 502 503 504  @error_page;
+
+        location     @error_page {
+        rewrite ^  https://www.fiduswriter.org/temporarily-offline/;
+        break;
+    }
+
+    location /static/ {
+        add_header 'Access-Control-Allow-Origin' 'https://fiduswriter.com';
+        alias /home/fiduswriter/django-static/;
+        expires max;
+    }
+
+    location / {
+        proxy_pass http://backend;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # WebSocket support (nginx 1.4)
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/fiduswriter.com/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/fiduswriter.com/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
+
+server {
+    if ($host = fiduswriter.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+    listen 80;
+    server_name fiduswriter.com;
+    return 404; # managed by Certbot
+}
+
+
+server {
+    if ($host = ws4.fiduswriter.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    if ($host = ws3.fiduswriter.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    if ($host = ws2.fiduswriter.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    if ($host = ws1.fiduswriter.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    listen 80;
+    server_name ws1.fiduswriter.com ws2.fiduswriter.com ws3.fiduswriter.com ws4.fiduswriter.com;
+    return 404; # managed by Certbot
+
+}
+```
+
+Different from the above example with different external ports, certbot is able to fully manage this configuration setup.
+
+3b. If you use different domains, you also need to modify the cookie settings to work correctly by adding this to your fiduswriter configuration file:
+
+```py
+
+DOMAIN = '.fiduswriter.com' # Change this to correspond to your domain. The period at the beginning marks that subdomains of fiduswriter.com will share the cookies
+CSRF_COOKIE_DOMAIN = DOMAIN
+SESSION_COOKIE_DOMAIN = DOMAIN
+SESSION_COOKIE_NAME = "fidus_id" # Choose your own
+CSRF_COOKIE_NAME = "fidus_csrf" # Choose your own
+
+
+```
