@@ -57,7 +57,9 @@ Initially, you can only access the Fidus Writer installation from the same machi
 
 4. Exit the configuration editor by hitting CTRL+X and accepting for the new configuration to be saved.
 
-5. Set up an NGINX proxy server (see below)
+5. Set up an NGINX proxy server (see below) or, if you want to make the server available by IP within the same local network, reenter the configuration editor and add this setting:
+
+     > LISTEN_TO_ALL_INTERFACES = True
 
 ## Proxy Fidus Writer on port 80 using nginx
 
