@@ -12,6 +12,10 @@
 
 [[Using a load balancer]]
 
+**More complex:**
+
+[[Installation using Docker]]
+
 **Fidus Writer developers only:**
 
 [[Installation on Ubuntu using a virtual env]]
@@ -23,8 +27,6 @@
 [[Upgrade notes]]
 
 [[Advanced Configuration on Debian]] (Out of date)
-
-[[Installation using Docker]] (Out of date)
 
 ## Developer Information
 
