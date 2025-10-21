@@ -17,6 +17,10 @@ Welcome to the Fidus Writer wiki! Below you can find links to the different ways
 
 [[Using a load balancer]]
 
+**More complex:**
+
+[[Installation using Docker]]
+
 **Fidus Writer developers only:**
 
 [[Installation on Ubuntu using a virtual env]]
@@ -28,8 +32,6 @@ Welcome to the Fidus Writer wiki! Below you can find links to the different ways
 [[Upgrade notes]]
 
 [[Advanced Configuration on Debian]] (Out of date)
-
-[[Installation using Docker]] (Out of date)
 
 ## Developer Information
 
